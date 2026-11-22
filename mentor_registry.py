@@ -20,7 +20,7 @@ BASE = Path(__file__).parent
 
 TAB_KEYS = {
     "conversations", "grammar", "market", "hospital", "papeleria", "school",
-    "measurements", "time", "numbers", "money", "transportation",
+    "measurements", "time", "numbers", "money", "transportation", "basics",
 }
 
 SCENARIO_FILES = {
@@ -28,6 +28,7 @@ SCENARIO_FILES = {
     "hospital": "hospital_vocab.json",
     "papeleria": "papeleria_vocab.json",
     "school": "school_context_vocab.json",
+    "basics": "basics_vocab.json",
 }
 
 # which Numbers sub-tab shows each section of references.json

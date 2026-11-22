@@ -1,0 +1,197 @@
+{
+ "metadata": {
+  "note": "Written by family. Content for several answers was added AFTER seeing these questions, so scores are optimistic; use a fresh batch for an honest test.",
+  "source": "family questionnaire, Nov 2026"
+ },
+ "queries": [
+  {
+   "id": "fam09",
+   "type": "shopping",
+   "query": "can I get black tape preferably thick to make artificial nails for the Halloween costume?",
+   "expected": [
+    "vocab:papeleria:cinta adhesiva",
+    "vocab:papeleria:negro",
+    "vocab:papeleria:colores",
+    "vocab:basics:negro"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "fam10",
+   "type": "shopping",
+   "query": "I want paint for colouring light pink, dark blue, orange",
+   "expected": [
+    "vocab:papeleria:colores",
+    "vocab:papeleria:azul",
+    "vocab:basics:rosa claro",
+    "vocab:basics:azul oscuro",
+    "vocab:basics:naranja",
+    "vocab:basics:rosa",
+    "vocab:basics:azul"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "fam12",
+   "type": "shopping",
+   "query": "how much is the cost for colour print out and photocopy? And how much for black and white?",
+   "expected": [
+    "phrase:p048",
+    "vocab:papeleria:copiar",
+    "vocab:papeleria:en color",
+    "vocab:papeleria:blanco y negro"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "fam13",
+   "type": "shopping",
+   "query": "can I get a short size unruled notebook, 100 or more pages, glue, scissors, paper clip, sharpener and clay for art",
+   "expected": [
+    "vocab:papeleria:cuaderno",
+    "vocab:papeleria:pegamento",
+    "vocab:papeleria:tijeras"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "fam14",
+   "type": "shopping",
+   "query": "where are the double tapes and stapler? Do you have stapler pins of different sizes?",
+   "expected": [
+    "vocab:papeleria:grapadora",
+    "vocab:papeleria:grapas",
+    "vocab:papeleria:cinta adhesiva"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "fam15",
+   "type": "shopping",
+   "query": "Do you have ecofriendly products for notebooks and accessories?",
+   "expected": [
+    "vocab:papeleria:cuaderno"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "fam16",
+   "type": "shopping",
+   "query": "Do you have other cheaper options?",
+   "expected": [
+    "vocab:market:barato",
+    "phrase:p050",
+    "vocab:basics:más barato"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "fam17",
+   "type": "shopping",
+   "query": "Vanjara meen irukka?",
+   "expected": [
+    "vocab:market:pescado",
+    "vocab:market:sierra"
+   ],
+   "lang": "mix"
+  },
+  {
+   "id": "fam18",
+   "type": "shopping",
+   "query": "Endha meen nalla fresh irukku?",
+   "expected": [
+    "vocab:market:fresco",
+    "vocab:market:pescado"
+   ],
+   "lang": "mix"
+  },
+  {
+   "id": "fam20",
+   "type": "shopping",
+   "query": "Need brinjal half kg, carrot 1kg, onion, garlic, verkadalai varuthadhu, vellarikai, keerai, tomato, thayir, paal, mutton, chicken leg piece, mutta kosu, cauliflower, mango, strawberries",
+   "expected": [
+    "vocab:market:tomate",
+    "vocab:market:cebolla",
+    "vocab:market:ajo",
+    "vocab:market:cilantro",
+    "vocab:market:kilo",
+    "vocab:market:berenjena",
+    "vocab:market:zanahoria",
+    "vocab:market:cacahuates",
+    "vocab:market:pepino",
+    "vocab:market:quelites",
+    "vocab:market:mango",
+    "vocab:market:fresa",
+    "vocab:market:col",
+    "vocab:market:coliflor",
+    "vocab:market:pierna de pollo",
+    "vocab:market:yogur",
+    "vocab:market:leche",
+    "vocab:market:borrego",
+    "vocab:market:cabrito",
+    "vocab:market:pollo"
+   ],
+   "lang": "mix"
+  },
+  {
+   "id": "fam23",
+   "type": "shopping",
+   "query": "Karuvadu kidaikuma?",
+   "expected": [
+    "vocab:market:pescado seco",
+    "vocab:market:pescado"
+   ],
+   "lang": "mix"
+  },
+  {
+   "id": "fam24",
+   "type": "shopping",
+   "query": "Idha chinna piece ah cut panni podringala?",
+   "expected": [
+    "vocab:market:cortar",
+    "vocab:market:trozos pequeños",
+    "vocab:basics:pequeño",
+    "vocab:basics:chico"
+   ],
+   "lang": "mix"
+  },
+  {
+   "id": "fam25",
+   "type": "shopping",
+   "query": "Organic eggs available?",
+   "expected": [
+    "vocab:market:huevo",
+    "vocab:market:orgánico"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "fam11",
+   "type": "out_of_scope",
+   "query": "is this face paint safe for skin?",
+   "expected": [],
+   "lang": "en"
+  },
+  {
+   "id": "fam19",
+   "type": "out_of_scope",
+   "query": "Can kids eat this fish?",
+   "expected": [],
+   "lang": "en"
+  },
+  {
+   "id": "fam21",
+   "type": "out_of_scope",
+   "query": "idha epdi samikanum?",
+   "expected": [],
+   "lang": "ta"
+  },
+  {
+   "id": "fam22",
+   "type": "out_of_scope",
+   "query": "how to cook nopal?",
+   "expected": [],
+   "lang": "en"
+  }
+ ]
+}

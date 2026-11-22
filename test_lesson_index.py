@@ -1,5 +1,7 @@
 """Tests for the lesson index. Run:  pytest -q test_lesson_index.py"""
+import json
 from collections import Counter
+from pathlib import Path
 
 from lesson_index import SECTION_HINTS, build_units
 from mentor_registry import TAB_KEYS, build_registry
@@ -16,7 +18,11 @@ def test_one_unit_for_every_registry_target_and_nothing_else():
 
 def test_counts_by_type():
     counts = Counter(u.type for u in UNITS)
-    assert counts["vocab"] == 120 and counts["verb"] == 18
+    scenario_files = ["market_vocab.json", "hospital_vocab.json",
+                      "papeleria_vocab.json", "school_context_vocab.json", "basics_vocab.json"]
+    n_vocab = sum(len(json.loads((Path(__file__).parent / f).read_text(encoding="utf-8"))["vocabulary"])
+                  for f in scenario_files)
+    assert counts["vocab"] == n_vocab and counts["verb"] == 18
     assert counts["phrase"] == 50 and counts["conv"] == 4 and counts["pronoun"] == 7
 
 

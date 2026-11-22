@@ -63,6 +63,7 @@ SCENARIO_WORDS = {
     "hospital": "hospital doctor medical health clinic",
     "papeleria": "papelería paper store stationery printing school supplies",
     "school": "school escuela education enrollment student",
+    "basics": "basics colours colors tastes sizes body parts feelings emotions shapes",
 }
 
 

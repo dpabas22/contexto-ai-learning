@@ -193,7 +193,7 @@ DATA_FILES = [
     "market_vocab.json", "hospital_vocab.json", "papeleria_vocab.json",
     "school_context_vocab.json", "expanded_vocab.json", "grammar_verbs.json",
     "pronouns.json", "conversations.json", "references.json", "phrases.json",
-    "essential_words.json",
+    "essential_words.json", "basics_vocab.json",
 ]
 
 def data_signature():
@@ -216,6 +216,7 @@ def load_all_data(signature):
         "papeleria": "papeleria_vocab.json",
         "school": "school_context_vocab.json",
         "expanded": "expanded_vocab.json",
+        "basics": "basics_vocab.json",
     }
     for name, filename in vocab_files.items():
         loaded = read_json(filename, problems)
@@ -466,69 +467,71 @@ def sync_ai_toggle():
         runtime["ai_enabled"] = bool(st.session_state["admin_ai_toggle"])
 
 
-with st.sidebar:
-    with st.expander("⚙️ Admin"):
-        runtime = get_runtime()
-        if not ADMIN_PASSWORD:
-            st.caption("Admin login is not set up (add ADMIN_PASSWORD to the app secrets).")
-        elif not st.session_state.get("is_admin"):
-            if st.session_state.get("login_failures", 0) >= 5:
-                st.error("Too many attempts in this session.")
+def render_admin_panel():
+    """Drawn at the END of the script so counters include any lookup made in this run."""
+    with st.sidebar:
+        with st.expander("⚙️ Admin"):
+            runtime = get_runtime()
+            if not ADMIN_PASSWORD:
+                st.caption("Admin login is not set up (add ADMIN_PASSWORD to the app secrets).")
+            elif not st.session_state.get("is_admin"):
+                if st.session_state.get("login_failures", 0) >= 5:
+                    st.error("Too many attempts in this session.")
+                else:
+                    attempt = st.text_input("Admin password", type="password", key="admin_pw")
+                    if st.button("Log in", key="admin_login"):
+                        if check_admin_password(attempt):
+                            st.session_state["is_admin"] = True
+                            st.session_state["login_failures"] = 0
+                            st.rerun()
+                        else:
+                            st.session_state["login_failures"] = st.session_state.get("login_failures", 0) + 1
+                            st.error("Wrong password.")
             else:
-                attempt = st.text_input("Admin password", type="password", key="admin_pw")
-                if st.button("Log in", key="admin_login"):
-                    if check_admin_password(attempt):
-                        st.session_state["is_admin"] = True
-                        st.session_state["login_failures"] = 0
-                        st.rerun()
-                    else:
-                        st.session_state["login_failures"] = st.session_state.get("login_failures", 0) + 1
-                        st.error("Wrong password.")
-        else:
-            with runtime["lock"]:
-                _roll_over_day(runtime)
-                current = runtime["ai_enabled"]
-                used = runtime["lookups_today"]
-            st.session_state.setdefault("admin_ai_toggle", current)
-            st.session_state["admin_ai_toggle"] = current
-            st.toggle("Enable 'Ask AI' for all visitors", key="admin_ai_toggle",
-                      on_change=sync_ai_toggle)
-            st.write(f"**Status:** {'🟢 ON' if current else '🔴 OFF'}")
-            st.write(f"API key: {'✅ set' if GROQ_API_KEY else '❌ missing'}")
-            st.write(f"Lookups today: **{used} / {AI_DAILY_LIMIT}**")
-            st.caption(f"Per-visitor limit: {AI_SESSION_LIMIT} per session.")
-            st.write(f"Model: `{runtime['model']}`")
-            if runtime["last_error"]:
-                st.error("Last AI error: " + runtime["last_error"])
-            if GROQ_API_KEY:
-                if st.button("Check available models", key="admin_models_btn"):
-                    try:
-                        listing = get_groq_client(GROQ_API_KEY).models.list()
-                        skip = ("whisper", "guard", "tts", "orpheus", "embed")
-                        st.session_state["admin_model_choices"] = sorted(
-                            m.id for m in listing.data if not any(k in m.id for k in skip))
-                    except Exception as e:
-                        st.error(f"Could not list models: {str(e)[:200]}")
-                choices = st.session_state.get("admin_model_choices")
-                if choices:
-                    index = choices.index(runtime["model"]) if runtime["model"] in choices else 0
-                    pick = st.selectbox("Choose a model", choices, index=index, key="admin_model_pick")
-                    if st.button("Use this model", key="admin_model_use"):
-                        with runtime["lock"]:
-                            runtime["model"] = pick
-                            runtime["last_error"] = ""
-                        st.rerun()
-            st.caption("The switch returns to the ENABLE_AI_VOCAB secret (default OFF) "
-                       "whenever the app restarts.")
-            col_a, col_b = st.columns(2)
-            if col_a.button("Reset counter", key="admin_reset"):
                 with runtime["lock"]:
-                    runtime["lookups_today"] = 0
-                st.rerun()
-            if col_b.button("Log out", key="admin_logout"):
-                st.session_state["is_admin"] = False
-                st.session_state.pop("admin_ai_toggle", None)
-                st.rerun()
+                    _roll_over_day(runtime)
+                    current = runtime["ai_enabled"]
+                    used = runtime["lookups_today"]
+                st.session_state.setdefault("admin_ai_toggle", current)
+                st.session_state["admin_ai_toggle"] = current
+                st.toggle("Enable 'Ask AI' for all visitors", key="admin_ai_toggle",
+                          on_change=sync_ai_toggle)
+                st.write(f"**Status:** {'🟢 ON' if current else '🔴 OFF'}")
+                st.write(f"API key: {'✅ set' if GROQ_API_KEY else '❌ missing'}")
+                st.write(f"Lookups today: **{used} / {AI_DAILY_LIMIT}**")
+                st.caption(f"Per-visitor limit: {AI_SESSION_LIMIT} per session.")
+                st.write(f"Model: `{runtime['model']}`")
+                if runtime["last_error"]:
+                    st.error("Last AI error: " + runtime["last_error"])
+                if GROQ_API_KEY:
+                    if st.button("Check available models", key="admin_models_btn"):
+                        try:
+                            listing = get_groq_client(GROQ_API_KEY).models.list()
+                            skip = ("whisper", "guard", "tts", "orpheus", "embed")
+                            st.session_state["admin_model_choices"] = sorted(
+                                m.id for m in listing.data if not any(k in m.id for k in skip))
+                        except Exception as e:
+                            st.error(f"Could not list models: {str(e)[:200]}")
+                    choices = st.session_state.get("admin_model_choices")
+                    if choices:
+                        index = choices.index(runtime["model"]) if runtime["model"] in choices else 0
+                        pick = st.selectbox("Choose a model", choices, index=index, key="admin_model_pick")
+                        if st.button("Use this model", key="admin_model_use"):
+                            with runtime["lock"]:
+                                runtime["model"] = pick
+                                runtime["last_error"] = ""
+                            st.rerun()
+                st.caption("The switch returns to the ENABLE_AI_VOCAB secret (default OFF) "
+                           "whenever the app restarts.")
+                col_a, col_b = st.columns(2)
+                if col_a.button("Reset counter", key="admin_reset"):
+                    with runtime["lock"]:
+                        runtime["lookups_today"] = 0
+                    st.rerun()
+                if col_b.button("Log out", key="admin_logout"):
+                    st.session_state["is_admin"] = False
+                    st.session_state.pop("admin_ai_toggle", None)
+                    st.rerun()
 
 tabs = st.tabs([
     "💬 Conversations",
@@ -541,7 +544,8 @@ tabs = st.tabs([
     "⏰ Time",
     "🔢 Numbers",
     "💰 Money",
-    "🚗 Transportation"
+    "🚗 Transportation",
+    "🎨 Basics"
 ])
 
 # ============================================================================
@@ -623,6 +627,15 @@ with tabs[1]:
 # TABS 3-6: SCENARIO-BASED VOCAB (Market, Hospital, Papelería, School)
 # ============================================================================
 
+import see_also  # noqa: E402
+
+
+@st.cache_resource
+def get_also_in():
+    """word -> other lessons that contain it (built once)"""
+    return see_also.build_also_in(BASE_DIR)
+
+
 def show_table(items, columns):
     """Show a list of dicts as a compact table (only the columns that exist)."""
     frame = pd.DataFrame(items)
@@ -634,7 +647,8 @@ scenarios = [
     (tabs[2], "market", "🏪 Market Vocabulary"),
     (tabs[3], "hospital", "🏥 Hospital Vocabulary"),
     (tabs[4], "papeleria", "📝 Paper Store Vocabulary"),
-    (tabs[5], "school", "🎓 School Vocabulary")
+    (tabs[5], "school", "🎓 School Vocabulary"),
+    (tabs[11], "basics", "🎨 Basics: Colours, Tastes, Sizes, Body, Feelings, Shapes")
 ]
 
 for tab, scenario_key, title in scenarios:
@@ -658,7 +672,22 @@ for tab, scenario_key, title in scenarios:
 
         if entries:
             with st.expander(f"📚 See all {len(entries)} words"):
-                show_table(entries, ["spanish", "english", "pronunciation"])
+                def _cat(e):
+                    return e.get("context", "").split("/")[-1]
+                cats = sorted({_cat(e) for e in entries if _cat(e)})
+                pick_cat = "All"
+                if len(cats) > 1:
+                    pick_cat = st.selectbox("Category", ["All"] + cats,
+                                            key=f"cat_{scenario_key}")
+                shown = entries if pick_cat == "All" else [e for e in entries if _cat(e) == pick_cat]
+                st.caption(f"{len(shown)} words")
+                also_map = get_also_in()
+                rows = [dict(e, **{"Also in": " · ".join(also_map.get(f"vocab:{scenario_key}:{e['spanish']}", []))})
+                        for e in shown]
+                cols = ["spanish", "english", "pronunciation"]
+                if any(r["Also in"] for r in rows):
+                    cols.append("Also in")
+                show_table(rows, cols)
 
         st.divider()
         query = st.text_input("🔍 Search for a word:", key=f"search_{scenario_key}")
@@ -670,6 +699,9 @@ for tab, scenario_key, title in scenarios:
                 st.success(f"Found {len(results)} match(es)")
                 for item in results:
                     display_vocabulary_entry(item)
+                    extra = get_also_in().get(f"vocab:{scenario_key}:{item.get('spanish', '')}")
+                    if extra:
+                        st.caption("Also in: " + " · ".join(extra))
             else:
                 st.warning("Word not found in vocabulary")
                 
@@ -931,3 +963,7 @@ st.markdown(f"""
 
 [GitHub](https://github.com/dpabas22/contexto-ai-learning) • [Live Demo](https://contexto-rag-demo.streamlit.app)
 """)
+
+
+# Admin panel last, so its numbers are always up to date
+render_admin_panel()

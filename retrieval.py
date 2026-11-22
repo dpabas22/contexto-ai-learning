@@ -134,3 +134,45 @@ def route(query, units, index, k=3, min_score=0.0):
     if found:
         return "lookup", found[:k]
     return "keyword", index.search(query, k=k, min_score=min_score)
+
+
+# ------------------------------------------------------------------ 4. scope guard
+# Questions about health, safety or cooking are not Spanish lessons. Plain rules
+# (no AI) catch them so the app can say so instead of showing a random lesson.
+# If the person is clearly asking for Spanish ("how do I say ..."), the guard stays out.
+_LANGUAGE_INTENT = re.compile(r"\b(say|says|spanish|espanol|mean|means|translate|translation|word for|words for)\b")
+_SCOPE_RULES = (
+    ("health", re.compile(
+        r"\b(safe|unsafe|healthy|unhealthy|allerg\w*|poison\w*|toxic|harmful|dangerous|calories|"
+        r"nutrition\w*|side effects?|can (kids|children|babies|my (son|daughter|child|baby)) (eat|drink|use)|"
+        r"good for (kids|children|babies))\b")),
+    ("cooking", re.compile(
+        r"\b(recipe|how (do|can|should) (i|we|you) (cook|fry|boil|bake|grill)|how to (cook|fry|boil|bake|grill)|"
+        r"how long to (cook|boil|fry|bake)|(epdi|eppadi)\s+sam\w*|samaikanum|samikanum)\b")),
+)
+SCOPE_MESSAGES = {
+    "health": ("That is a health or safety question, not a Spanish lesson. Please ask a doctor, "
+               "a pharmacist or the shop staff. To ask it in Spanish, try: how do I say ...?"),
+    "cooking": ("That is a cooking question, not a Spanish lesson. For the Spanish cooking words "
+                "(cortar, hervir, freír ...), search for a single word."),
+}
+
+
+def out_of_scope(query):
+    """Return 'health' or 'cooking' for questions that are not language lessons, else None."""
+    text = normalize(query)
+    if _LANGUAGE_INTENT.search(text):
+        return None
+    for reason, pattern in _SCOPE_RULES:
+        if pattern.search(text):
+            return reason
+    return None
+
+
+def guarded_route(query, units, index, k=3, min_score=0.0):
+    """Like route(), but refuses health and cooking questions first.
+    Returns (method, results); method is 'out_of_scope:<reason>' when refused."""
+    reason = out_of_scope(query)
+    if reason:
+        return f"out_of_scope:{reason}", []
+    return route(query, units, index, k=k, min_score=min_score)
