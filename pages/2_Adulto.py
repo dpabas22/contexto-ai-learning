@@ -19,6 +19,7 @@ sys.path.insert(0, str(ROOT))
 import lesson_index  # noqa: E402
 import mentor_engine as me  # noqa: E402
 import mentor_registry  # noqa: E402
+import see_also  # noqa: E402
 import spanish_tools  # noqa: E402
 
 st.set_page_config(page_title="Adulto", page_icon="🛒")
@@ -43,6 +44,11 @@ def load_data():
 def load_lessons():
     units = {u.id: u for u in lesson_index.build_units(ROOT)}
     return units, mentor_registry.build_registry(ROOT)
+
+
+@st.cache_resource
+def load_also_in():
+    return see_also.build_also_in(ROOT)
 
 
 @st.cache_data(show_spinner=False)
@@ -70,6 +76,9 @@ def lesson_cards(q):
             body = unit.text[len(unit.title):].strip()
             st.write(body[:300] + ("…" if len(body) > 300 else ""))
             st.caption(f"Full lesson: tab “{entry['tab']}” in the main app.")
+            extra = load_also_in().get(tid)
+            if extra:
+                st.caption("Also in: " + " · ".join(extra))
 
 
 def next_question(stars):
