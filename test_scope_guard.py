@@ -26,6 +26,7 @@ def test_refuses_out_of_scope(query, reason):
     "how do I make an appointment at the clinic",
     "what does cocinar mean",
     "Organic eggs available?",
+    "Do you have any good tour operators contact? Reliable and safe.",
     "Show me the verb ser",
 ])
 def test_leaves_language_questions_alone(query):

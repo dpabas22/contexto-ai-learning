@@ -1,0 +1,261 @@
+{
+ "metadata": {
+  "note": "Held-out test set. Written by family who had not seen the app. Do NOT add content or tune on these questions. Types: lookup = a lesson could answer it; translate = needs a generated sentence; grammar = needs a grammar explanation. lookup/grammar with empty expected = not covered (should be refused)."
+ },
+ "queries": [
+  {
+   "id": "fresh01",
+   "query": "Can I try this?",
+   "lang": "en",
+   "type": "lookup",
+   "expected": [],
+   "note": "gap: no 'probar' lesson",
+   "group": "adult"
+  },
+  {
+   "id": "fresh02",
+   "query": "I heated it before eating and it was tasting good.",
+   "lang": "en",
+   "type": "translate",
+   "expected": [],
+   "note": "",
+   "group": "adult"
+  },
+  {
+   "id": "fresh03",
+   "query": "I couldn't see you all these days. Busy ah?",
+   "lang": "mix",
+   "type": "translate",
+   "expected": [],
+   "note": "",
+   "group": "adult"
+  },
+  {
+   "id": "fresh04",
+   "query": "I saw her grandmother.",
+   "lang": "en",
+   "type": "translate",
+   "expected": [],
+   "note": "",
+   "group": "adult"
+  },
+  {
+   "id": "fresh05",
+   "query": "Why aren't you driving yet? You could learn right?",
+   "lang": "en",
+   "type": "translate",
+   "expected": [],
+   "note": "",
+   "group": "adult"
+  },
+  {
+   "id": "fresh06",
+   "query": "We may leave by next March. Before we leave I wish to taste untried Mexican dishes.",
+   "lang": "en",
+   "type": "translate",
+   "expected": [],
+   "note": "",
+   "group": "adult"
+  },
+  {
+   "id": "fresh07",
+   "query": "I have problem in using correct grammar although I know the basic forms of words.",
+   "lang": "en",
+   "type": "grammar",
+   "expected": [],
+   "note": "gap: no general grammar-help lesson",
+   "group": "adult"
+  },
+  {
+   "id": "fresh08",
+   "query": "Can I meet the director now for a query?",
+   "lang": "en",
+   "type": "lookup",
+   "expected": [
+    "vocab:school:director"
+   ],
+   "note": "",
+   "group": "adult"
+  },
+  {
+   "id": "fresh09",
+   "query": "Are home food items allowed inside the movie theatre?",
+   "lang": "en",
+   "type": "translate",
+   "expected": [],
+   "note": "",
+   "group": "adult"
+  },
+  {
+   "id": "fresh10",
+   "query": "Naan paarthaen I saw in spanish",
+   "lang": "tanglish",
+   "type": "grammar",
+   "expected": [],
+   "note": "gap: no past-tense 'ver' lesson",
+   "group": "adult"
+  },
+  {
+   "id": "fresh11",
+   "query": "Innoru extra plate venum.",
+   "lang": "tanglish",
+   "type": "translate",
+   "expected": [],
+   "note": "",
+   "group": "adult"
+  },
+  {
+   "id": "fresh12",
+   "query": "Oru ice cream but make it two halves and serve in two separate cups.",
+   "lang": "mix",
+   "type": "translate",
+   "expected": [],
+   "note": "",
+   "group": "adult"
+  },
+  {
+   "id": "fresh13",
+   "query": "When is the shop opens",
+   "lang": "en",
+   "type": "lookup",
+   "expected": [],
+   "note": "gap: no opening-hours lesson",
+   "group": "adult"
+  },
+  {
+   "id": "fresh14",
+   "query": "What is the rate of the car",
+   "lang": "en",
+   "type": "lookup",
+   "expected": [
+    "phrase:p048"
+   ],
+   "note": "",
+   "group": "adult"
+  },
+  {
+   "id": "fresh15",
+   "query": "How did you do that",
+   "lang": "en",
+   "type": "translate",
+   "expected": [],
+   "note": "",
+   "group": "adult"
+  },
+  {
+   "id": "fresh16",
+   "query": "What is your name",
+   "lang": "en",
+   "type": "lookup",
+   "expected": [
+    "phrase:p042",
+    "phrase:p043"
+   ],
+   "note": "",
+   "group": "adult"
+  },
+  {
+   "id": "fresh17",
+   "query": "Can I join ?",
+   "lang": "en",
+   "type": "translate",
+   "expected": [],
+   "note": "",
+   "group": "kid"
+  },
+  {
+   "id": "fresh18",
+   "query": "This is too loud",
+   "lang": "en",
+   "type": "lookup",
+   "expected": [],
+   "note": "gap: no 'muy fuerte / ruidoso' lesson",
+   "group": "kid"
+  },
+  {
+   "id": "fresh19",
+   "query": "When does the school reopen?",
+   "lang": "en",
+   "type": "lookup",
+   "expected": [
+    "vocab:school:horario"
+   ],
+   "note": "DRAFT label, confirm",
+   "group": "kid"
+  },
+  {
+   "id": "fresh20",
+   "query": "Put it together",
+   "lang": "en",
+   "type": "translate",
+   "expected": [],
+   "note": "",
+   "group": "kid"
+  },
+  {
+   "id": "fresh21",
+   "query": "We come up together with a plan for the trip..",
+   "lang": "en",
+   "type": "translate",
+   "expected": [],
+   "note": "",
+   "group": "kid"
+  },
+  {
+   "id": "fresh22",
+   "query": "Indha pet valarkalama?",
+   "lang": "tanglish",
+   "type": "translate",
+   "expected": [],
+   "note": "",
+   "group": "adult"
+  },
+  {
+   "id": "fresh23",
+   "query": "Indha pant kizhinjipochu.",
+   "lang": "tanglish",
+   "type": "lookup",
+   "expected": [
+    "vocab:school:pantalón"
+   ],
+   "note": "DRAFT label, confirm",
+   "group": "adult"
+  },
+  {
+   "id": "fresh24",
+   "query": "Idhu disposable containerdhan..no need to return.",
+   "lang": "mix",
+   "type": "translate",
+   "expected": [],
+   "note": "",
+   "group": "adult"
+  },
+  {
+   "id": "fresh25",
+   "query": "No urgency. Please do whenever you feel comfortable.",
+   "lang": "en",
+   "type": "translate",
+   "expected": [],
+   "note": "",
+   "group": "adult"
+  },
+  {
+   "id": "fresh26",
+   "query": "Do you have any good tour operators' contact? Reliable and safe.",
+   "lang": "en",
+   "type": "translate",
+   "expected": [],
+   "note": "",
+   "group": "adult"
+  },
+  {
+   "id": "fresh27",
+   "query": "Idha epdi panradhu?",
+   "lang": "tanglish",
+   "type": "translate",
+   "expected": [],
+   "note": "",
+   "group": "adult"
+  }
+ ]
+}

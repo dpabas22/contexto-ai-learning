@@ -143,9 +143,10 @@ def route(query, units, index, k=3, min_score=0.0):
 _LANGUAGE_INTENT = re.compile(r"\b(say|says|spanish|espanol|mean|means|translate|translation|word for|words for)\b")
 _SCOPE_RULES = (
     ("health", re.compile(
-        r"\b(safe|unsafe|healthy|unhealthy|allerg\w*|poison\w*|toxic|harmful|dangerous|calories|"
+        r"\b(unsafe|healthy|unhealthy|allerg\w*|poison\w*|toxic|harmful|dangerous|calories|"
         r"nutrition\w*|side effects?|can (kids|children|babies|my (son|daughter|child|baby)) (eat|drink|use)|"
-        r"good for (kids|children|babies))\b")),
+        r"good for (kids|children|babies)|(is|are) (this|it|that|these|those)\b[^?.]{0,40}\bsafe(r)?\b|"
+        r"safe (to|for)\b)\b")),
     ("cooking", re.compile(
         r"\b(recipe|how (do|can|should) (i|we|you) (cook|fry|boil|bake|grill)|how to (cook|fry|boil|bake|grill)|"
         r"how long to (cook|boil|fry|bake)|(epdi|eppadi)\s+sam\w*|samaikanum|samikanum)\b")),
