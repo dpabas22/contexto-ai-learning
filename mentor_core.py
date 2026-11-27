@@ -30,7 +30,18 @@ def parse_number(text):
     Tools you may find useful: str.strip(), str.lower(), str.replace(),
     str.endswith(), re.fullmatch(), int()
     """
-    raise NotImplementedError
+    # 1. remove spaces at both ends and make lowercase
+    text = text.strip().lower()
+    if text.startswith("$"):
+        text = text[1:].strip()
+    if text.endswith("pesos"):
+        text = text[:-5].strip()
+    if text.endswith("peso"):
+        text = text[:-4].strip()
+    if re.fullmatch(r"\d+|\d{1,3}(,\d{3})+", text):
+        return int(text.replace(",", ""))
+    return None
+  
 
 
 def check_choice(question, chosen_id):
