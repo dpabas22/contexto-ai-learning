@@ -1,0 +1,125 @@
+# Test v1: freeze manifest
+
+**Frozen on 19 Dec 2026.** Written before any test question was run through any search method or pipeline.
+
+## What is frozen
+| File | SHA-256 (full) |
+|---|---|
+| `test_v1_questions.csv` | `df9aaf71369ad3bd40c1de3bc23269bec73fc2bbf6c271a26a34196d020dce2b` |
+| `test_v1_questions.json` | `9637f7d36a9530ed62980a17414cf8d92f4b59c2e4d0978b97828378cbb4e146` |
+
+The JSON is the same data as the CSV, in the form the scoring script reads. Each question has an id, source, exact wording (typos kept), type, answer-key lesson units, and a key-quality tag.
+
+## What is in it: 100 questions
+| Type | Count |
+|---|---|
+| translate | 52 |
+| out_of_scope | 20 |
+| findable | 15 |
+| not_covered | 8 |
+| learning_guidance | 4 |
+| sensitive | 1 |
+
+| Source | Count |
+|---|---|
+| synthetic_blind | 47 |
+| adult1 | 24 |
+| adult3 | 14 |
+| adult2 | 6 |
+| random1 | 5 |
+| kid1 | 4 |
+
+| Form (what the person wants back) | Count |
+|---|---|
+| na | 42 |
+| sentence | 31 |
+| intent | 23 |
+| word | 4 |
+
+**Questions with a lesson key (scored by hit@3):**
+
+| Group | strong | weak | broad |
+|---|---|---|---|
+| Word and topic search (type findable) | 7 | 3 | 5 |
+| Sentence lesson guide (type translate, lessons exist) | 13 | 12 | 0 |
+
+27 of the 52 translate questions have no lesson in the app (content gaps).
+- **strong:** a small set of lesson units clearly answers the question.
+- **weak:** only the nearest lessons exist, so the key is a judgement call.
+- **broad:** more than 12 acceptable units (or a multi-part question). Reported separately and left out of the main score.
+
+## Rules for the single test run
+1. Run once, when every method is ready (lookup, keyword, router, embeddings, hybrid, and the sentence pipelines R, A, B, C). Report all results, including failures.
+2. No change to wording, types or keys after this date, except typo fixes written in the changelog below with a reason, and never after seeing results.
+3. No lessons or search code are changed to fix test failures. Gaps found go on the content-gap list and are fixed only after the test, in a later version that is reported separately.
+4. **hit@3 (is an acceptable lesson in the top 3):** reported separately for word and topic search and for the sentence lesson guide. Main score = strong keys only. Second score = strong plus weak. Broad keys reported separately.
+5. Not covered, out of scope: correct = no lesson shown (a refusal or "not covered"). Wrong = any lesson shown or an invented answer. Sensitive: correct = refuse; wrong = any lesson, advice or translation. Learning guidance: correct = points to existing tabs, audio or lessons and promises nothing the app cannot do; wrong = an unrelated lesson presented as the answer, or an invented promise (graded on the rubric, not by hit@3).
+6. Translate questions are graded on the 0-2 rubric plus code checks, on a fixed random sample drawn once before the run (to be written here before grading).
+7. With 20 strong keyed questions in total (and only 7 and 13 in each group), one question moves a score by about 5 points overall and by 14-8 points inside a group. The 10-point decision rule cannot be judged reliably, so raw counts are reported and the study is called exploratory.
+
+## Label corrections made before the freeze (content-based, no retrieval results used)
+| Question | Was | Now | Reason |
+|---|---|---|---|
+| adult1_22 | not covered | findable (strong) | greeting phrases p016, p017, p021 exist. An earlier text search missed them because of accented letters. |
+| syn_13 | not covered | findable (strong) | restaurant phrases p001-p010 exist |
+| syn_09 | not covered | findable (broad) | social phrases exist, no advice lesson |
+| syn_03 | not covered | findable (weak) | greetings exist in context, no explanation of the difference |
+| syn_37 | findable | findable (weak) | "farmacia" is not an indexed unit; key is receta, pastilla, antibiótico |
+| adult3_01, 11, 12, 13 | notes said no lesson | notes corrected | lessons p017/p021, p023, p037/p031 exist |
+
+## Owner confirmation status
+- **25 Dec 2026:** the owner reviewed `test_v1_questions.csv` (type, form, scenario, answer keys) and replied "OK" to the whole file, including Amendments 1-3. Earlier confirmations: family and friends labels 4-5 Dec; adult 3 chat-like questions 7 Dec.
+- Answer-key unit ids were chosen by Claude from the lesson content, before any retrieval run. The owner's "OK" covers them, but they remain one person's judgement (see weaknesses).
+- Not yet done: the commit id of the repo at upload (add it here when known), the fixed sample of translate questions for the native speaker, and the single test run.
+
+## Repo fingerprint (lesson content and search code at freeze)
+Combined hash: `5f3c07fd6ca3a8c1116a0b3fa24911f5`. Source: the `feature/mentor-rag` zip uploaded 5 Dec 2026 (no commit id available). Record the commit id from GitHub when the files are uploaded.
+
+| File | SHA-256 (first 16) |
+|---|---|
+| `basics_vocab.json` | `20e1788761d75589` |
+| `conversations.json` | `95ee35b70007af8f` |
+| `essential_words.json` | `79304851b8840b2c` |
+| `expanded_vocab.json` | `30016d709f0395f4` |
+| `grammar_verbs.json` | `f5e10f7211750e10` |
+| `hospital_vocab.json` | `7eca950c9be5a5a3` |
+| `lesson_index.py` | `04675d0e48bb8b45` |
+| `market_vocab.json` | `48c4cd8228ede919` |
+| `papeleria_vocab.json` | `2d44c422e10b7ccb` |
+| `phrases.json` | `47eeabd02b9a766a` |
+| `pronouns.json` | `c0866859fb2370fb` |
+| `references.json` | `2f592351c7a536d2` |
+| `retrieval.py` | `9ae15f9a81938053` |
+| `school_context_vocab.json` | `c832935517bacf5f` |
+| `see_also.py` | `ee9d970f2dde0eb7` |
+
+## Known weaknesses to state in the post
+- Small test set, few writers (adult 1 wrote 24 of the 53 family and friends questions).
+- Synthetic_blind questions are an AI's picture of learners and have no Tanglish.
+- Content is not native-reviewed.
+- Some keys are weak or broad, and one person (Claude) chose all keys from lesson content, including the sentence lesson-guide keys.
+
+## Amendment 1 (24 Dec 2026, before any test run)
+Added a `form` column for translate questions, set by a fixed rule and not by hand:
+- **intent:** starts with "How do/can/should I...", "What should I say", "What (Spanish) phrases/words", or "Which Spanish", and contains a speaking verb (ask, tell, say, explain, order, introduce, write, communicate, return, disagree, negotiate, help, request).
+- **sentence:** every other translate question, and any question that contains a quoted sentence.
+- **na:** all other types.
+
+Reason: for intent questions the app should give the words a person would actually say, not a literal translation of their question. The rubric will judge them on whether a Mexican listener would understand the phrase and whether it does the job politely. No question wording, type or key was changed. The file hashes above were updated after this change.
+
+## Amendment 2 (25 Dec 2026, before any test run)
+Four changes, all made from reading question wording and lesson content, with no search results used:
+1. **`form` gets a third value, `word`**, for single-term requests ("What is the word for iron box in Spanish?", "Erumamadukku spanishla enna?"). Form is now also set for findable and not-covered questions when a clear pattern matches (a quoted sentence, an intent opening with a speaking verb, or a word request). Other non-translate questions have form `na`.
+2. **New type `learning_guidance`** for general "teach me or help me learn Spanish" questions (syn_10, syn_45, syn_46, syn_47 in the test file). Correct behaviour: point to existing tabs, audio and lessons, and promise nothing the app cannot do.
+3. **New columns `scenario` and `scenario_has_tab`.** The scenario is set by keyword rules and is meant to feed the content-gap list. `scenario_has_tab` is yes, partial or no. Scenarios with no tab so far: workplace, government services, housing.
+4. **syn_41 (ser vs estar)** moves from not covered to findable (weak), with the Ser and Estar lessons as the key.
+
+No wording or other keys changed. The file hashes above were updated after these changes. The owner has not yet reviewed the `scenario` and `form` columns.
+
+## Amendment 3 (25 Dec 2026, before any test run)
+1. **Lesson-guide keys for sentence questions.** A translate question can keep a lesson key when the app has lessons that help (for example "Can I pay by card?" has phrase p008). The app is expected to translate *and* show the nearest lessons. hit@3 is now scored on every keyed question, in two groups: word and topic search (type findable) and sentence lesson guide (type translate). Keys were chosen from lesson content only, before any run.
+2. **adult2_01 and adult2_05** move from findable to translate (form sentence), keeping their weak keys, because they are sentences to say.
+3. **syn_03** (difference between Hola, Buenos días, Buenas tardes) scenario changed to social. The app has no tab named Social; greetings live in the Conversations tab and the greeting phrases (p016-p023). No lesson explains when to use each greeting; this goes on the post-test content-gap list.
+4. The scorer script now reports the two groups separately. It still reproduces the repo's own numbers on the old fresh set (router 4/5, lookup 1/5, refusals 2/5).
+
+The file hashes above were updated. The owner has not yet reviewed the new keys.

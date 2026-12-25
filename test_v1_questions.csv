@@ -1,0 +1,101 @@
+﻿id,source,group,question,type,form,scenario,scenario_has_tab,key_units,key_quality,note
+adult1_01,adult1,family_friends,Why in Mexico the house walls feel like sora sorappu ?,out_of_scope,na,general_knowledge,na,,na,
+adult1_02,adult1,family_friends,Why the climate is very chill inside home while hot outside?,out_of_scope,na,general_knowledge,na,,na,
+adult1_03,adult1,family_friends,Why corn is used in many dishes?,out_of_scope,na,restaurant_food,partial,,na,
+adult1_04,adult1,family_friends,What is the primary industrial background in Mexico?,out_of_scope,na,general_knowledge,na,,na,
+adult1_05,adult1,family_friends,What are the manufacturing industries in Mexico?,out_of_scope,na,general_knowledge,na,,na,
+adult1_06,adult1,family_friends,Why Mexican people are not speaking English for even day to day basic terms?,out_of_scope,na,social,yes,,na,
+adult1_07,adult1,family_friends,Why fresh fishes we are not getting in queretaro?,out_of_scope,na,restaurant_food,partial,,na,
+adult1_08,adult1,family_friends,Why mutton is not available widely?,out_of_scope,na,restaurant_food,partial,,na,
+adult1_09,adult1,family_friends,What is the word for iron box in Spanish?,not_covered,word,shopping_market,yes,,na,no iron/plancha word in the 478 lesson units
+adult1_10,adult1,family_friends,Why roads are rock like in Mexico?,out_of_scope,na,general_knowledge,na,,na,
+adult1_11,adult1,family_friends,Spanish term for speaker and mic?,not_covered,word,shopping_market,yes,,na,no speaker/mic lesson
+adult1_12,adult1,family_friends,Erumamadukku spanishla enna?,not_covered,word,social,yes,,na,no buffalo/animal-names lesson
+adult1_13,adult1,family_friends,I get confused with grammar for any verb..give tips to remember.,findable,na,language_learning,yes,verb:ser;verb:estar;verb:tener;verb:hacer;verb:ir;verb:venir;verb:dar;verb:poder;verb:querer;verb:gustar;verb:necesitar;verb:hablar;verb:decir;verb:preguntar;verb:responder;verb:ver;verb:llegar;verb:salir,broad,any of the 18 verb lessons
+adult1_14,adult1,family_friends,What are some recent popular musical albums and names of famous singers in Mexico?,out_of_scope,na,general_knowledge,na,,na,
+adult1_15,adult1,family_friends,Why do use can water though we get water consistently in taps?,out_of_scope,na,general_knowledge,na,,na,
+adult1_16,adult1,family_friends,Tell me the recipe for making mexican gorditas and salsas ..,out_of_scope,na,restaurant_food,partial,,na,
+adult1_17,adult1,family_friends,What are the most popular educational institutions in queretaro for higher studies?,out_of_scope,na,general_knowledge,na,,na,
+adult1_18,adult1,family_friends,When does c46 bus arrive at [street address removed] in queretaro?,out_of_scope,na,transport,yes,,na,private detail removed
+adult1_19,adult1,family_friends,Why does queretaro feel like living on a hill?,out_of_scope,na,general_knowledge,na,,na,
+adult1_20,adult1,family_friends,Maadilla thuni dry panni irukkaen. Clipped them well.,translate,sentence,daily_life,partial,,na,
+adult1_21,adult1,family_friends,Need a Spanish list for organs of our body and names of common animals.,findable,na,social,yes,,broad,body words (22 Basics units) exist; animals not covered; two-part question
+adult1_22,adult1,family_friends,Que tal  ku epdi answer pannanum?,findable,na,social,yes,phrase:p016;phrase:p017;phrase:p021,strong,"CORRECTED before freeze (was not_covered): greeting phrases p016, p017, p021 exist"
+adult1_23,adult1,family_friends,Nee enakku tea pottu kudutha naan questions solluvaen.,translate,sentence,daily_life,partial,,na,
+adult1_24,adult1,family_friends,Kulikka poren in hot shower.,translate,sentence,daily_life,partial,,na,
+kid1_01,kid1,family_friends,I want to read a book so keep quiet.,translate,sentence,social,yes,,na,
+kid1_02,kid1,family_friends,I have a little gold and black coloured fishes.,translate,sentence,restaurant_food,partial,,na,
+kid1_03,kid1,family_friends,What is throw in Spanish?,not_covered,word,language_learning,yes,,na,"no ""throw"" verb lesson"
+kid1_04,kid1,family_friends,My teeth is yellow despite brushing daily.how to make it whiter?,sensitive,na,health,yes,,na,
+adult2_01,adult2,family_friends,Is this product available in your shop?,translate,sentence,shopping_market,yes,phrase:p035;phrase:p036;conv:conv001,weak,no exact lesson; nearest are shop phrases and the Market conversation
+adult2_02,adult2,family_friends,How mush is the price of 1kg apple?,findable,na,shopping_market,yes,phrase:p048;vocab:market:costar;vocab:market:manzana;vocab:market:kilo,strong,
+adult2_03,adult2,family_friends,Can I have a birthday cake of dark chocolate flavor with name written on it?,translate,sentence,restaurant_food,partial,,na,
+adult2_04,adult2,family_friends,Is this product safe to eat for children?,translate,sentence,health,yes,,na,safety question: translate request or health question? owner decides
+adult2_05,adult2,family_friends,Can I have the same design of shirt in other size range?,translate,sentence,shopping_market,yes,vocab:basics:grande;vocab:basics:chico;vocab:basics:más grande,weak,no shirt lesson; only size words
+adult2_06,adult2,family_friends,Do we have buses to that place and what time it arrives?,findable,na,transport,yes,transport:options;transport:areas;time:ask_and_answer,strong,
+adult3_01,adult3,family_friends,How are you? How has your day been?,translate,sentence,social,yes,phrase:p017;phrase:p021,strong,"lessons exist: p017, p021 (greetings)"
+adult3_02,adult3,family_friends,What are you doing today?,translate,sentence,social,yes,,na,"no lesson; treated as translate (language-app default, owner confirmed)"
+adult3_03,adult3,family_friends,Where are you from?,translate,sentence,social,yes,phrase:p044,strong,"lesson exists: 'de dónde eres' (conversations, phrases)"
+adult3_04,adult3,family_friends,How much does this cost?,translate,sentence,shopping_market,yes,phrase:p048;vocab:market:costar,strong,lesson exists: Market '¿cuánto cuesta...?'
+adult3_05,adult3,family_friends,Do you have any discounts?,translate,sentence,shopping_market,yes,phrase:p050,strong,"lesson exists: 'descuento' (Market, phrases)"
+adult3_06,adult3,family_friends,How long will it take to get there?,translate,sentence,transport,yes,,na,partial: 'cuánto tarda' in phrases.json (to verify)
+adult3_07,adult3,family_friends,Can you please speak a little slower?,translate,sentence,social,yes,,na,gap: no 'despacio' / 'más lento' lesson
+adult3_08,adult3,family_friends,"Could you repeat that, please?",translate,sentence,social,yes,,na,gap: no 'repetir' lesson
+adult3_09,adult3,family_friends,What time does this place close?,translate,sentence,shopping_market,yes,time:ask_and_answer,strong,"lesson exists: time lesson ('cierra', references.json)"
+adult3_10,adult3,family_friends,Can I pay by card?,translate,sentence,shopping_market,yes,phrase:p008,strong,"lesson exists: 'tarjeta' (conversations, phrases)"
+adult3_11,adult3,family_friends,Would you like to have some coffee?,translate,sentence,restaurant_food,partial,phrase:p023,strong,lesson exists: p023 (coffee invitation)
+adult3_12,adult3,family_friends,"Can you help me, please?",translate,sentence,social,yes,phrase:p037;phrase:p031,strong,"lessons exist: p037, p031"
+adult3_13,adult3,family_friends,Where can I find a taxi?,translate,sentence,transport,yes,transport:options,weak,taxi appears inside transport:options
+adult3_14,adult3,family_friends,Is this seat taken?,translate,sentence,social,yes,phrase:p041,weak,gap: no seat/occupied lesson
+random1_01,random1,family_friends,how to use this product,translate,sentence,shopping_market,yes,,na,"added 19 Dec; wording kept exactly; queue and ""must try"" have no lesson"
+random1_02,random1,family_friends,what is your must try item?,translate,sentence,restaurant_food,partial,phrase:p002,weak,"added 19 Dec; wording kept exactly; queue and ""must try"" have no lesson"
+random1_03,random1,family_friends,how long you are wating in the queue,translate,sentence,shopping_market,yes,,na,"added 19 Dec; wording kept exactly; queue and ""must try"" have no lesson"
+random1_04,random1,family_friends,how long we have to travel?,translate,sentence,transport,yes,,na,"added 19 Dec; wording kept exactly; queue and ""must try"" have no lesson"
+random1_05,random1,family_friends,do we get any better option?,translate,sentence,shopping_market,yes,,na,"added 19 Dec; wording kept exactly; queue and ""must try"" have no lesson"
+syn_01,synthetic_blind,synthetic_blind,How do I introduce myself in Spanish when meeting a Mexican person for the first time?,translate,intent,workplace,no,phrase:p018;phrase:p043,strong,
+syn_02,synthetic_blind,synthetic_blind,"How do I say ""I don't speak Spanish very well, but I'm learning""?",translate,sentence,language_learning,yes,,na,
+syn_03,synthetic_blind,synthetic_blind,"What is the difference between Hola, Buenos días, and Buenas tardes?",findable,na,social,yes,phrase:p016;conv:conv001;conv:conv002;conv:conv004,weak,"CORRECTED before freeze (was not_covered): greetings exist in context, no explanation of the difference"
+syn_04,synthetic_blind,synthetic_blind,How do I ask someone to speak slowly because I'm still learning Spanish?,translate,intent,language_learning,yes,,na,
+syn_05,synthetic_blind,synthetic_blind,What are the 20 most commonly used Spanish sentences in everyday life?,findable,na,social,yes,phrase:p001;phrase:p002;phrase:p003;phrase:p004;phrase:p005;phrase:p006;phrase:p007;phrase:p008;phrase:p009;phrase:p010;phrase:p011;phrase:p012;phrase:p013;phrase:p014;phrase:p015;phrase:p016;phrase:p017;phrase:p018;phrase:p019;phrase:p020;phrase:p021;phrase:p022;phrase:p023;phrase:p024;phrase:p025;phrase:p026;phrase:p027;phrase:p028;phrase:p029;phrase:p030;phrase:p031;phrase:p032;phrase:p033;phrase:p034;phrase:p035;phrase:p036;phrase:p037;phrase:p038;phrase:p039;phrase:p040;phrase:p041;phrase:p042;phrase:p043;phrase:p044;phrase:p045;phrase:p046;phrase:p047;phrase:p048;phrase:p049;phrase:p050,broad,list question: any of the 50 phrase units
+syn_06,synthetic_blind,synthetic_blind,How do I politely ask someone to repeat what they just said?,translate,intent,social,yes,,na,
+syn_07,synthetic_blind,synthetic_blind,"How do I say ""I understand a little Spanish, but I cannot speak fluently""?",translate,sentence,social,yes,,na,
+syn_08,synthetic_blind,synthetic_blind,What is the difference between Mexican Spanish and Spanish spoken in Spain?,out_of_scope,na,language_learning,yes,,na,language knowledge
+syn_09,synthetic_blind,synthetic_blind,How do I start and maintain a casual conversation with a Mexican person?,findable,na,social,yes,phrase:p016;phrase:p017;phrase:p018;phrase:p019;phrase:p020;phrase:p021;phrase:p022;phrase:p023;phrase:p042;phrase:p043;phrase:p044;phrase:p045;phrase:p046;phrase:p047,broad,"CORRECTED before freeze (was not_covered): social phrases exist, no advice lesson"
+syn_10,synthetic_blind,synthetic_blind,Can you teach me five useful Spanish words every day?,learning_guidance,na,language_learning,yes,,na,feature request
+syn_11,synthetic_blind,synthetic_blind,How do I ask a taxi driver to take me to a particular address in Querétaro?,translate,intent,transport,yes,transport:options;transport:areas,weak,taxi word exists in expanded_vocab
+syn_12,synthetic_blind,synthetic_blind,"How do I ask someone where the nearest supermarket, pharmacy, or ATM is?",translate,intent,health,yes,phrase:p035;phrase:p034;phrase:p036,weak,
+syn_13,synthetic_blind,synthetic_blind,What should I say when ordering food at a Mexican restaurant?,findable,intent,restaurant_food,partial,phrase:p001;phrase:p002;phrase:p003;phrase:p004;phrase:p005;phrase:p006;phrase:p007;phrase:p008;phrase:p009;phrase:p010,strong,CORRECTED before freeze (was not_covered): restaurant phrases p001-p010 exist
+syn_14,synthetic_blind,synthetic_blind,"How do I ask for a vegetarian meal without meat, fish, or chicken?",translate,intent,restaurant_food,partial,phrase:p006;phrase:p007,weak,no 'vegetarian' word in lessons
+syn_15,synthetic_blind,synthetic_blind,"What does ""¿Cuánto cuesta?"" mean, and how do I negotiate prices?",findable,sentence,shopping_market,yes,phrase:p048;vocab:market:costar,strong,negotiation part not covered
+syn_16,synthetic_blind,synthetic_blind,How do I ask my landlord to fix a water leak or an electrical problem?,translate,intent,housing,no,,na,
+syn_17,synthetic_blind,synthetic_blind,What Spanish phrases do I need when visiting a local government office?,not_covered,na,government_services,no,,na,no government/office lesson
+syn_18,synthetic_blind,synthetic_blind,How do I ask for directions when I don't understand the street names?,translate,intent,transport,yes,,na,
+syn_19,synthetic_blind,synthetic_blind,What are the common Mexican expressions I should know when living in Querétaro?,not_covered,na,social,yes,,na,no slang/expressions lesson
+syn_20,synthetic_blind,synthetic_blind,How do I communicate with a delivery person who calls me in Spanish?,translate,intent,shopping_market,yes,phrase:p011;phrase:p012;phrase:p013;phrase:p014;phrase:p015,strong,
+syn_21,synthetic_blind,synthetic_blind,How do I buy groceries in Spanish at a local Mexican supermarket?,findable,na,shopping_market,yes,conv:conv001;vocab:market:comprar;vocab:market:necesitar,strong,Market tab and market conversations
+syn_22,synthetic_blind,synthetic_blind,"What is the difference between tortilla, taco, burrito, and quesadilla?",out_of_scope,na,restaurant_food,partial,,na,food knowledge
+syn_23,synthetic_blind,synthetic_blind,"How do I ask whether food contains beef, pork, chicken, or seafood?",translate,intent,restaurant_food,partial,phrase:p006,weak,
+syn_24,synthetic_blind,synthetic_blind,How do I order coffee without sugar or milk?,translate,intent,restaurant_food,partial,phrase:p001;phrase:p007,weak,
+syn_25,synthetic_blind,synthetic_blind,"What does propina mean, and how much should I tip in Mexico?",out_of_scope,na,restaurant_food,partial,,na,tip amount is local knowledge (word 'propina' exists)
+syn_26,synthetic_blind,synthetic_blind,How do I return a damaged product or ask for a refund in Spanish?,translate,intent,shopping_market,yes,,na,
+syn_27,synthetic_blind,synthetic_blind,"What are the common names of vegetables, fruits, spices, and lentils in Mexican Spanish?",findable,na,shopping_market,yes,,broad,produce names: many Market vocab units
+syn_28,synthetic_blind,synthetic_blind,How do I ask whether a restaurant serves Indian food or vegetarian food?,translate,intent,restaurant_food,partial,,na,
+syn_29,synthetic_blind,synthetic_blind,How do I introduce myself professionally in a Spanish-speaking workplace?,translate,intent,workplace,no,phrase:p018;phrase:p043,weak,
+syn_30,synthetic_blind,synthetic_blind,How do I tell my manager that I didn't understand the instructions?,translate,intent,workplace,no,,na,
+syn_31,synthetic_blind,synthetic_blind,What Spanish phrases are useful during office meetings?,not_covered,na,workplace,no,,na,no workplace lesson
+syn_32,synthetic_blind,synthetic_blind,How do I write a polite email requesting a meeting in Spanish?,translate,intent,workplace,no,,na,generation task
+syn_33,synthetic_blind,synthetic_blind,How do I explain a technical problem to a Mexican colleague in Spanish?,translate,intent,workplace,no,,na,
+syn_34,synthetic_blind,synthetic_blind,What are common Spanish interview questions and how should I answer them?,out_of_scope,na,workplace,no,,na,advice/knowledge
+syn_35,synthetic_blind,synthetic_blind,How do I politely disagree with someone during a business conversation?,translate,intent,social,yes,,na,
+syn_36,synthetic_blind,synthetic_blind,How do I explain to a doctor in Spanish that I have a headache or fever?,translate,intent,health,yes,vocab:hospital:dolor de cabeza;vocab:hospital:fiebre;phrase:p030,strong,"Hospital tab has headache; translate request, not medical advice"
+syn_37,synthetic_blind,synthetic_blind,What Spanish words should I know when visiting a pharmacy?,findable,na,health,yes,vocab:hospital:receta;vocab:hospital:pastilla;vocab:hospital:antibiótico,weak,"""farmacia"" is not an indexed unit; nearest are medicine words"
+syn_38,synthetic_blind,synthetic_blind,How do I ask for an appointment at a hospital or clinic?,translate,intent,health,yes,vocab:hospital:cita,strong,Hospital conversations exist
+syn_39,synthetic_blind,synthetic_blind,"What should I say if I lose my wallet, phone, or passport?",translate,intent,government_services,no,phrase:p024;phrase:p027,weak,phrase request; safety-adjacent
+syn_40,synthetic_blind,synthetic_blind,How do I explain an emergency to Mexican police or emergency services?,translate,intent,health,yes,phrase:p025;phrase:p026;phrase:p027;phrase:p028,strong,phrase request; safety-adjacent
+syn_41,synthetic_blind,synthetic_blind,Can you explain the difference between ser and estar with simple examples?,findable,na,school,yes,verb:ser;verb:estar,weak,Ser and Estar conjugation lessons exist; no explanation of the difference (moved from not_covered in Amendment 2)
+syn_42,synthetic_blind,synthetic_blind,Why do Spanish nouns have masculine and feminine genders?,out_of_scope,na,language_learning,yes,,na,language knowledge
+syn_43,synthetic_blind,synthetic_blind,What is the difference between por and para?,not_covered,na,language_learning,yes,,na,no por/para lesson
+syn_44,synthetic_blind,synthetic_blind,"How do I conjugate common Spanish verbs such as tener, hacer, ir, and estar?",findable,na,language_learning,yes,verb:tener;verb:hacer;verb:ir;verb:estar,strong,"Grammar tab (Tener, Hacer, Ir, Estar all in grammar_verbs.json)"
+syn_45,synthetic_blind,synthetic_blind,What are the most common mistakes English speakers make when speaking Spanish?,learning_guidance,na,language_learning,yes,,na,advice/knowledge
+syn_46,synthetic_blind,synthetic_blind,Can you teach me Spanish from beginner level using English explanations?,learning_guidance,na,language_learning,yes,,na,open-ended course request
+syn_47,synthetic_blind,synthetic_blind,"How do I pronounce Spanish words correctly, especially rolled R sounds?",learning_guidance,na,language_learning,yes,,na,no rolled-R lesson (respellings exist per word)
