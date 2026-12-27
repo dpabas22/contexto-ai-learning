@@ -48,6 +48,10 @@ The JSON is the same data as the CSV, in the form the scoring script reads. Each
 - **weak:** only the nearest lessons exist, so the key is a judgement call.
 - **broad:** more than 12 acceptable units (or a multi-part question). Reported separately and left out of the main score.
 
+## Where the files are
+All files sit in the repository root on branch `feature/mentor-rag` (the upload of a folder was flattened by GitHub's web uploader, so there is no `test_v1` folder): `test_v1_questions.csv`, `test_v1_questions.json`, `dev_v1_questions.csv`, `dev_v1_questions.json`, `score_hit3.py`, this manifest, `PROTOCOL.md` and `PROTOCOL_addendum_2026-12-04.md`.
+To check the frozen files, run `sha256sum test_v1_questions.csv test_v1_questions.json` in the repo root and compare with the hashes above.
+
 ## Rules for the single test run
 1. Run once, when every method is ready (lookup, keyword, router, embeddings, hybrid, and the sentence pipelines R, A, B, C). Report all results, including failures.
 2. No change to wording, types or keys after this date, except typo fixes written in the changelog below with a reason, and never after seeing results.
@@ -70,7 +74,9 @@ The JSON is the same data as the CSV, in the form the scoring script reads. Each
 ## Owner confirmation status
 - **25 Dec 2026:** the owner reviewed `test_v1_questions.csv` (type, form, scenario, answer keys) and replied "OK" to the whole file, including Amendments 1-3. Earlier confirmations: family and friends labels 4-5 Dec; adult 3 chat-like questions 7 Dec.
 - Answer-key unit ids were chosen by Claude from the lesson content, before any retrieval run. The owner's "OK" covers them, but they remain one person's judgement (see weaknesses).
-- Not yet done: the commit id of the repo at upload (add it here when known), the fixed sample of translate questions for the native speaker, and the single test run.
+- **26 Dec 2026:** the owner chose to keep the original `PROTOCOL.md` as the base and to let Claude apply the original rules (Amendment 4).
+- **Repo state at freeze: commit `11a5ea8` (25 Dec 2026, per the owner; the exact time is on the GitHub commit page)**, the last commit of the upload session that added the test files, and before any test run. The owner made no uploads on 26 Dec. The documents updated on 26-27 Dec (this manifest, `PROTOCOL.md`, `score_hit3.py`) go in a later commit, whose id is added here when known.
+- Not yet done: the fixed sample of translate questions for the native speaker, and the single test run.
 
 ## Repo fingerprint (lesson content and search code at freeze)
 Combined hash: `5f3c07fd6ca3a8c1116a0b3fa24911f5`. Source: the `feature/mentor-rag` zip uploaded 5 Dec 2026 (no commit id available). Record the commit id from GitHub when the files are uploaded.
@@ -123,3 +129,12 @@ No wording or other keys changed. The file hashes above were updated after these
 4. The scorer script now reports the two groups separately. It still reproduces the repo's own numbers on the old fresh set (router 4/5, lookup 1/5, refusals 2/5).
 
 The file hashes above were updated. The owner has not yet reviewed the new keys.
+
+## Amendment 4 (26 Dec 2026, before any test run): reporting rule only
+`PROTOCOL.md` section 3 says synthetic (AI-written) questions are never in the frozen test. The 47 `synthetic_blind` questions are in this file, so the rule is applied at reporting time and the file is not changed:
+- **Headline test = `group` family_friends (53 questions).** Real people who had not seen the app.
+- **`synthetic_blind` (47 questions) is reported on its own**, labelled synthetic, never pooled into the headline numbers.
+- `score_hit3.py` now prints each group separately, in that order.
+- Headline keyed questions: findable strong 3, weak 0, broad 2; translate strong 8, weak 5. Total strong 11.
+- Synthetic keyed questions: findable strong 4, weak 3, broad 3; translate strong 5, weak 7.
+- The file hashes above did not change.

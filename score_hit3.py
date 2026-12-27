@@ -1,7 +1,7 @@
 """Score search methods on a labelled question file.
 
 Run from the repo root (next to retrieval.py and lesson_index.py):
-    python score_hit3.py test_v1/dev_v1_questions.json
+    python score_hit3.py dev_v1_questions.json
     python score_hit3.py eval_queries_fresh.json --repo-format   (check against the old scripts)
 
 hit@k = the share of findable questions whose acceptable lesson appears in the top k results.
@@ -66,9 +66,7 @@ def table(title, qs):
         print(f"| {m} | {h1}/{len(strong)} | {h3}/{len(strong)} | {h3all}/{len(qs)} |")
 
 
-def main():
-    path = sys.argv[1]
-    data = load(path, "--repo-format" in sys.argv)
+def report(data):
     scored = lambda t: [d for d in data if d["type"] == t and d["key_quality"] in ("strong", "weak")]
     broad = [d for d in data if d["type"] == "findable" and d["key_quality"] == "broad"]
     print(f"{len(data)} questions | broad-key questions (reported separately): {len(broad)}")
@@ -99,6 +97,26 @@ def main():
     if nokey:
         got = sum(1 for d in nokey if ranked_ids("router", d["question"]))
         print(f"\nSentences with no lesson key ({len(nokey)}): router showed a lesson for {got} (unhelpful when no lesson exists).")
+
+
+def main():
+    path = sys.argv[1]
+    data = load(path, "--repo-format" in sys.argv)
+    groups = []
+    for d in data:
+        g = d.get("group")
+        if g not in groups:
+            groups.append(g)
+    if groups == [None]:
+        report(data)
+        return
+    # Headline = real people. Synthetic (AI-written) questions are always reported on their own.
+    groups.sort(key=lambda g: (g != "family_friends", g))
+    for g in groups:
+        sub = [d for d in data if d.get("group") == g]
+        tag = "HEADLINE (real people)" if g == "family_friends" else ("SEPARATE, synthetic" if "synthetic" in (g or "") else "")
+        print(f"\n==================== {g}: {len(sub)} questions {tag}")
+        report(sub)
 
 
 if __name__ == "__main__":
