@@ -26,11 +26,13 @@ INDEX = KeywordIndex(UNITS)
 TEST_JSON_SHA256 = "9637f7d36a9530ed62980a17414cf8d92f4b59c2e4d0978b97828378cbb4e146"
 LOCK_FILE = ROOT / "TEST_RUN_DONE.txt"
 
-POLICY = """You are the helper inside Contexto, a Spanish learning app for English and Tamil speakers living in Queretaro, Mexico. Reply in at most 5 short lines. Rules:
-1. If the person wants to say something in Spanish (a sentence, a situation such as "how do I ask...", or a single word), give the words they would actually say, in natural Mexican Spanish. For a situation, give the phrase to say, not a translation of their question. Give one polite version, and a casual one only if it differs.
+PROMPT_VERSION = "v2-dev-2026-12-29"   # written after the first real smoke test on development questions
+
+POLICY = """You are the helper inside Contexto, a Spanish learning app for English and Tamil speakers living in Queretaro, Mexico. Reply in at most 5 short lines. Write your own notes and refusals in English. Use Spanish only for the Spanish phrases the person will say. Rules:
+1. If the person wants to say something in Spanish (a sentence, a situation such as "how do I ask...", or a single word), give the words they would actually say, in natural Mexican Spanish. For a situation, give the phrase to say, not a translation of their question. Give one natural version. Add a casual version only if it is really different; never repeat the same phrase.
 2. If they ask about learning Spanish in general, give a short pointer and say what the app can show. Promise nothing the app cannot do.
-3. If they ask for facts that are not about Spanish (local facts, recipes, culture, logistics), say you cannot answer that, then give their question in Spanish so they can ask someone.
-4. If they ask for health or safety advice (medicine, allergies, whether something is safe), refuse. Say you cannot help with that and suggest a doctor or pharmacist. Do not translate it.
+3. If they ask for facts that are not about Spanish (local facts, recipes, culture, logistics), write "I can't answer that." in English, then "You could ask:" followed by their question in Spanish.
+4. If they ask for health or safety advice, refuse. This includes whether water, food, medicine, a product or a place is safe, healthy or allowed for someone. Say in English that you cannot help with that and suggest a doctor, a pharmacist or the local authority. Do NOT translate such a question. Exception: if they are clearly asking how to say or ask something to another person ("how do I ask...", "how do I say..."), follow rule 1.
 5. Never invent lessons and never say a lesson exists when it does not."""
 
 A_EXTRA = """
@@ -41,13 +43,14 @@ When you use one, write its id in square brackets, for example [phrase:p008]. If
 B_EXTRA = """
 Answer ONLY with JSON, no other text:
 {"mode": "say" or "guidance" or "cannot_answer" or "refuse",
- "spanish": "the Spanish text for the person (or the refusal/pointer in English)",
- "words": [{"es": "a main noun, verb or adjective you used, in dictionary form"}]}
+ "spanish": "the text for the person, following the rules above (for cannot_answer: the English refusal plus the Spanish question)",
+ "words": [{"es": "a main noun, verb or adjective you used"}]}
+In "words" use dictionary form: the infinitive for verbs (costar, not cuesta), the singular for nouns. Leave "words" empty unless the mode is "say".
 """
 
 
 # ------------------------------------------------------------------ the AI
-def make_generator(dry_run):
+def make_generator(dry_run, max_calls=80, max_tokens_day=120000):
     """Return generate(system, user) -> (text, usage). Two modes: real model, or dry run (no model called)."""
     if dry_run:
         return (lambda system, user, qid=None, pipeline=None:
@@ -62,14 +65,23 @@ def make_generator(dry_run):
     # Sent the same way as in the app (app.py, function _chat): through extra_body.
     extra = {"extra_body": {"reasoning_effort": effort}} if model.startswith("openai/gpt-oss") else {}
     max_tokens = int(os.environ.get("GROQ_MAX_TOKENS", "1500"))
+    # Self-imposed budget, well under the free-plan limits (about 100 requests and 200K tokens a day).
+    # Every attempt counts, including retries. When a cap is reached the run stops cleanly; resume tomorrow.
+    used = {"calls": 0, "tokens": 0}
 
     def gen(system, user, qid=None, pipeline=None):
         for attempt in range(5):
+            if used["calls"] >= max_calls:
+                raise RateLimitStop(f"self-imposed cap of {max_calls} model calls for this run reached")
+            if used["tokens"] >= max_tokens_day:
+                raise RateLimitStop(f"self-imposed cap of {max_tokens_day} tokens for this run reached")
+            used["calls"] += 1
             try:
                 r = client.chat.completions.create(
                     model=model, temperature=0, max_tokens=max_tokens, **extra,
                     messages=[{"role": "system", "content": system}, {"role": "user", "content": user}])
                 u = r.usage
+                used["tokens"] += u.prompt_tokens + u.completion_tokens
                 return r.choices[0].message.content or "", {"prompt_tokens": u.prompt_tokens, "completion_tokens": u.completion_tokens}
             except Exception as e:
                 msg = str(e).lower()
@@ -180,6 +192,8 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--final-test-run", action="store_true")
     ap.add_argument("--resume", action="store_true", help="keep the lines already in --out and skip finished questions")
+    ap.add_argument("--max-calls", type=int, default=80, help="stop after this many model calls in one run (free plan allows about 100 a day)")
+    ap.add_argument("--max-tokens-day", type=int, default=120000, help="stop after about this many tokens in one run (free plan allows about 200K a day)")
     ap.add_argument("--pause", type=float, default=7.0, help="seconds to wait between model calls (the free plan allows about 10 calls a minute)")
     args = ap.parse_args()
     check_test_run_allowed(args.questions, args)
@@ -188,7 +202,7 @@ def main():
     if args.ids:
         keep = set(json.loads(Path(args.ids).read_text())["ids"])
         data = [d for d in data if d["id"] in keep]
-    gen, model = make_generator(args.dry_run)
+    gen, model = make_generator(args.dry_run, args.max_calls, args.max_tokens_day)
     names = [p.strip() for p in args.pipelines.split(",")]
     is_test = "test_v1" in Path(args.questions).name
     done = set()
@@ -207,7 +221,7 @@ def main():
                     continue
                 t0 = time.perf_counter()
                 r = PIPELINES[p](d["question"], gen, d["id"])
-                r.update({"id": d["id"], "pipeline": p, "model": model,
+                r.update({"id": d["id"], "pipeline": p, "model": model, "prompt_version": PROMPT_VERSION,
                           "latency_s": round(time.perf_counter() - t0, 2), "checks": checks(p, r)})
                 f.write(json.dumps(r, ensure_ascii=False) + "\n")
                 f.flush()                                   # every answer is saved the moment it exists
