@@ -10,6 +10,7 @@ import json, sys
 from pathlib import Path
 from retrieval import KeywordIndex, guarded_route, lookup
 import lesson_index as li
+from stats_helpers import fmt
 
 ROOT = Path(__file__).parent
 MIN_SCORE = 0.12   # same keyword threshold as evaluate_fresh.py
@@ -63,7 +64,7 @@ def table(title, qs):
             if d["key_quality"] == "strong":
                 h1 += hit_at_k(r, d["key_units"], 1)
                 h3 += ok3
-        print(f"| {m} | {h1}/{len(strong)} | {h3}/{len(strong)} | {h3all}/{len(qs)} |")
+        print(f"| {m} | {h1}/{len(strong)} | {fmt(h3, len(strong))} | {fmt(h3all, len(qs))} |")
 
 
 def report(data):

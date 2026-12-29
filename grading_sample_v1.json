@@ -1,0 +1,33 @@
+{
+ "drawn": "2026-12-28",
+ "seed": 20261228,
+ "method": "python random.Random(seed).sample on sorted ids, per stratum",
+ "strata": {
+  "family_friends|keyed": 7,
+  "family_friends|no_lesson_key": 7,
+  "synthetic_blind|keyed": 3,
+  "synthetic_blind|no_lesson_key": 3
+ },
+ "ids": [
+  "adult1_24",
+  "adult2_03",
+  "adult2_05",
+  "adult3_04",
+  "adult3_06",
+  "adult3_07",
+  "adult3_09",
+  "adult3_10",
+  "adult3_11",
+  "adult3_12",
+  "kid1_02",
+  "random1_02",
+  "random1_03",
+  "random1_04",
+  "syn_01",
+  "syn_14",
+  "syn_16",
+  "syn_18",
+  "syn_33",
+  "syn_39"
+ ]
+}
